@@ -1,0 +1,59 @@
+{% include "admin/navbar.html"%}
+
+
+
+<div class="container mt-5">
+
+  
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Team Members List</h4>
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>sr no</th>
+                        <th>Profile</th>
+                        <th>Name</th>
+                        <th>Position</th>
+                        <th>Social Links</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            {% if i.profile %}
+                                <img src="{{ i.profile.url }}" width="60" height="60" class="rounded-circle">
+                            {% else %}
+                                No Image
+                            {% endif %}
+                        </td>
+
+                        <td>{{ i.name }}</td>
+                        <td>{{ i.position }}</td>
+
+                        <td>
+                            <a href="{{ i.facebook }}" target="_blank" class="btn btn-sm btn-primary">FB</a>
+                            <a href="{{ i.linkedin }}" target="_blank" class="btn btn-sm btn-info">IN</a>
+                            <a href="{{ i.x }}" target="_blank" class="btn btn-sm btn-dark">X</a>
+                            <a href="{{ i.instagram }}" target="_blank" class="btn btn-sm btn-danger">IG</a>
+                        </td>
+                        <td>
+                            <a href="{% url 'update_team' i.id %}" class="btn btn-warning btn-sm">Update</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,65 @@
+{% include "admin/navbar.html" %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4 fw-bold">Update Service</h2>
+
+                    <form action="{% url 'update_service' data.id %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Image Upload -->
+                        <div class="mb-4 text-center">
+                            <label class="form-label fw-semibold">Service Image</label>
+
+                            <input type="file" class="form-control mb-3" name="service_image">
+
+                            {% if data.service_image %}
+                                <img src="{{ data.service_image.url }}" 
+                                     class="img-fluid rounded shadow-sm"
+                                     style="max-height: 180px; object-fit: cover;">
+                            {% endif %}
+                        </div>
+
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Service Title</label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   name="service_title"
+                                   value="{{ data.service_title }}" 
+                                   placeholder="Enter service title">
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Description</label>
+                            <textarea class="form-control" 
+                                      name="service_description" 
+                                      rows="4"
+                                      placeholder="Enter description">{{ data.service_description }}</textarea>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="/admin/service" class="btn btn-outline-secondary px-4">
+                                Back
+                            </a>
+
+                            <button type="submit" class="btn btn-primary px-4">
+                                Update Service
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">

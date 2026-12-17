@@ -1,0 +1,53 @@
+{% include "admin/navbar.html"%}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Why Choose Us</h4>
+        </div>
+        <div class="card-body">
+            <form action="{% url 'update_why_choose' data.id %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" name="title" value="{{data.title}}" class="form-control" placeholder="Enter title">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <input type="text" name="discription" value="{{data.discription}}" class="form-control" placeholder="Enter description">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Satisfied Clients</label>
+                    <input type="number" name="Satisfied_Clients" value="{{data.Satisfied_Clients}}" class="form-control" placeholder="Enter number">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Complete Projects</label>
+                    <input type="number" name="Complete_Projects" value="{{data.Complete_Projects}}" class="form-control" placeholder="Enter number">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Experience (Years)</label>
+                    <input type="number" name="experience" value="{{data.experience}}" class="form-control" placeholder="Enter experience">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Work Done</label>
+                    <input type="number" name="work_done" value="{{data.work_done}}" class="form-control" placeholder="Enter work done">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Image</label>
+                    <input type="file" name="image" class="form-control">
+                    <img src="/{{data.image}}" alt="Current Image" class="img-thumbnail mt-2" style="max-width: 200px;">
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% include "admin/footer.html"%}

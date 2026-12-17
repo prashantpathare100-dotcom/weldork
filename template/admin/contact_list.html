@@ -1,0 +1,35 @@
+{% include "admin/navbar.html"%}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Contact Data</h2>
+
+    <table class="table table-bordered table-striped table-hover shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Sr No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.mobile }}</td>
+                <td>{{ i.subject }}</td>
+                <td>{{ i.message }}</td>
+                 <td>
+                        <a href="/admin/delete_contact/{{ i.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete?')">Delete
+                        </a>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,97 @@
+{% include "admin/navbar.html" %}
+
+<div class="container mt-5">
+
+  <!-- FORM -->
+  <div class="card shadow border-0 rounded-4 mb-5">
+    
+    <div class="card-header bg-primary text-white text-center rounded-top-4">
+      <h4 class="mb-0">User Registration</h4>
+    </div>
+
+    <div class="card-body p-4">
+
+      <form action="{% url 'update_user' id=data.id %}" method="POST">
+        {% csrf_token %}
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control rounded-3" name="name" value="{{ data.name }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Email</label>
+            <input type="email" class="form-control rounded-3" name="email" value="{{ data.email }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Mobile</label>
+            <input type="number" class="form-control rounded-3" name="mobile" value="{{ data.mobile }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Password</label>
+            <input type="password" class="form-control rounded-3" name="password" value="{{ data.password }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Date of Birth</label>
+            <input type="date" class="form-control rounded-3" name="dob" value="{{ data.dob }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Gender</label><br>
+            <input type="text"  value="{{ data.gender }}" readonly>
+            <select class="form-select rounded-3" name="gender">
+
+              <option>Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Address</label>
+            <textarea class="form-control rounded-3" name="address">{{ data.address }} </textarea>
+          </div>
+
+        </div>
+
+        <hr>
+
+        <h6 class="fw-bold text-secondary">Social Media Links</h6>
+
+        <div class="row g-3 mt-2">
+          <div class="col-md-6">
+            <input type="url" class="form-control rounded-3" name="facebook" placeholder="Facebook" value="{{ data.facebook }}">
+          </div>
+          <div class="col-md-6">
+            <input type="url" class="form-control rounded-3" name="twitter" placeholder="Twitter" value="{{ data.twitter }}">
+          </div>
+          <div class="col-md-6">
+            <input type="url" class="form-control rounded-3" name="youtube" placeholder="YouTube" value="{{ data.youtube }}">
+          </div>
+          <div class="col-md-6">
+            <input type="url" class="form-control rounded-3" name="linkedin" placeholder="LinkedIn" value="{{ data.linkedin }}">
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button class="btn btn-success px-4 rounded-pill shadow-sm">Register</button>
+          <button type="reset" class="btn btn-outline-secondary px-4 rounded-pill">Reset</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+
+ 
+
+</div>
+
+{% include "admin/footer.html" %}

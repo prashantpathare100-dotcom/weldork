@@ -1,0 +1,53 @@
+{% include "admin/navbar.html"%}
+<div class="container mt-5">
+    <div class="card shadow mb-5">
+        <div class="card-header bg-dark text-white">
+            <h4>Update Team Member</h4>
+        </div>
+
+        <div class="card-body">
+            <form method="POST" action="{% url 'update_team' data.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Name</label>
+                        <input type="text" name="name" value="{{ data.name }}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Position</label>
+                        <input type="text" name="position" value="{{ data.position }}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Facebook</label>
+                        <input type="text" name="facebook" value="{{ data.facebook }}" class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>LinkedIn</label>
+                        <input type="text" name="linkedin" value="{{ data.linkedin }}" class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>X (Twitter)</label>
+                        <input type="text" name="x" value="{{ data.x }}" class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Instagram</label>
+                        <input type="text" name="instagram" value="{{ data.instagram }}" class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Profile Image</label>
+                        <input type="file" name="profile" class="form-control">
+                        <img src="{{ data.profile.url }}" width="100" class="mt-2">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Update Member</button>
+            </form>
+        </div>
+    </div>

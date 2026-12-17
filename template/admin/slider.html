@@ -1,0 +1,35 @@
+
+{% include "admin/navbar.html" %}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Slider Form</h4>
+        </div>
+
+        <div class="card-body">
+            <form action="{% url 'save_slider' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Slider Title</label>
+                    <input type="text" name="slider_title" class="form-control" placeholder="Enter slider title" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Slider Image</label>
+                    <input type="file" name="slider_image" class="form-control" accept="image/*" required>
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-success px-4">
+                        Save
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    
+</div>
+
+{% include "admin/footer.html" %}
